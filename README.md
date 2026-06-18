@@ -2,6 +2,10 @@
 
 An enterprise-grade, Full-Stack application designed to modernize clinical operations through AI-driven triage, secure patient data handling, and automated specialist routing.
 
+<div align="center">
+  <img src="./demo.gif" alt="SmartClinic AI Triage Demonstration" width="800" />
+</div>
+
 ## 🚀 Architectural Overview
 
 SmartClinic AI is built using a modern **Monorepo** structure. The system decouples the frontend presentation layer from the secure Java-based business logic, ensuring scalability and maintainability.
