@@ -21,21 +21,16 @@ public class PrescriptionIntelligenceService {
     @Transactional
     public PrescriptionResponse addPrescriptionIntelligence(Long appointmentId, PrescriptionRequest request) {
         
-        //Find the Medical Record created in Stage 9 (Null safety enforced)
         MedicalRecord record = medicalRecordRepository.findByAppointmentId(Objects.requireNonNull(appointmentId))
                 .orElseThrow(() -> new RuntimeException("Medical record not found. Please submit consultation notes first."));
 
-        //Extract medication data
         String medication = request.getMedicationName().toLowerCase().trim();
-
-        //Run the Simulated AI Drug Intelligence Engine
+        
         Map<String, String> intelligenceMap = generateIntelligence(medication);
 
-        //Update the JSON column in the database
         record.setAiPrescriptionIntelligence(intelligenceMap);
         record = medicalRecordRepository.save(Objects.requireNonNull(record));
 
-        //Build and return the response
         return PrescriptionResponse.builder()
                 .medicalRecordId(record.getId())
                 .medication(request.getMedicationName())

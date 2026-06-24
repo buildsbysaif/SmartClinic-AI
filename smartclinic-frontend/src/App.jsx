@@ -84,7 +84,6 @@ function App() {
 
         <div className="flex h-screen font-sans selection:bg-brand-100 selection:text-brand-900">
           
-          {/* OPTIMIZATION: duration-150 ease-out makes the snap instantly responsive */}
           <aside className={`${isSidebarOpen ? 'w-72' : 'w-20'} bg-slate-950 text-slate-300 flex flex-col relative z-30 shadow-2xl flex-shrink-0 transition-all duration-150 ease-out`}>
             
             <div className={`h-20 flex items-center border-b border-slate-800 bg-slate-950 ${isSidebarOpen ? 'px-8' : 'justify-center px-0'}`}>
@@ -160,7 +159,6 @@ function App() {
             </div>
           </aside>
 
-          {/* OPTIMIZATION: duration-150 ease-out on the main container */}
           <main className="flex-1 flex flex-col h-screen overflow-hidden relative bg-slate-50 transition-all duration-150 ease-out">
             
             <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none z-0">

@@ -12,15 +12,13 @@ public class NotificationService {
 
     private static final Logger log = LoggerFactory.getLogger(NotificationService.class);
 
-    @Async // FORCES THIS METHOD TO RUN ON A SEPARATE BACKGROUND THREAD
-    @EventListener // TELLS SPRING THIS METHOD IS LISTENING FOR THE EVENT
+    @Async 
+    @EventListener 
     public void handleAppointmentBookedEvent(AppointmentBookedEvent event) {
         try {
-            //Simulate the network latency of connecting to an external SMTP server
             log.info("BACKGROUND THREAD STARTED: Preparing to send email notifications...");
-            Thread.sleep(3000); // Forces the background thread to pause for 3 seconds
-
-            //Execute the notification logic
+            Thread.sleep(3000); 
+            
             String emailBody = String.format(
                 "Dear Patient (%s), your appointment with %s on %s at %s has been confirmed.",
                 event.getPatientEmail(), 

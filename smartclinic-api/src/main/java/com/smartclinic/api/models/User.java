@@ -52,23 +52,19 @@ public class User implements UserDetails {
         this.updatedAt = LocalDateTime.now();
     }
 
-
-    //SPRING SECURITY USERDETAILS METHODS
-
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        // Converts our custom Role enum into a format Spring Security understands
         return List.of(new SimpleGrantedAuthority(role.name()));
     }
 
     @Override
     public String getPassword() {
-        return passwordHash; // Tells Spring where our password is
+        return passwordHash; 
     }
 
     @Override
     public String getUsername() {
-        return email; // We use email as the username for login
+        return email; 
     }
 
     @Override

@@ -21,7 +21,7 @@ import org.springframework.context.annotation.Configuration;
                 )
         ),
         security = {
-                @SecurityRequirement(name = "bearerAuth") // Forces all endpoints to expect the token
+                @SecurityRequirement(name = "bearerAuth")
         }
 )
 @SecurityScheme(

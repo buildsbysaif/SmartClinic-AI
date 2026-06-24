@@ -13,7 +13,7 @@ public class AnalyticsController {
 
     private final AnalyticsService analyticsService;
 
-    // A GET request that requires a path variable (the doctor's ID)
+    // A GET request that requires a path variable
     @GetMapping("/doctor/{doctorId}/workload")
     public ResponseEntity<DoctorWorkloadResponse> getDoctorWorkload(@PathVariable Long doctorId) {
         

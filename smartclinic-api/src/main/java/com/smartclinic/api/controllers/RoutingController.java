@@ -14,7 +14,6 @@ public class RoutingController {
 
     private final RoutingEngineService routingEngineService;
 
-    // We secure this endpoint. Only logged-in users with a valid JWT can access it.
     @PostMapping("/analyze")
     public ResponseEntity<RoutingResponse> analyzePatientSymptoms(@RequestBody RoutingRequest request) {
         RoutingResponse aiRecommendation = routingEngineService.analyzeSymptoms(request);

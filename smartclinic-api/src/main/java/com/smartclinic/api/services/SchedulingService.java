@@ -21,8 +21,6 @@ public class SchedulingService {
     private final AvailabilitySlotRepository slotRepository;
     private final PatientRepository patientRepository;
     private final UserRepository userRepository;
-    
-    //Inject the event publisher tool
     private final ApplicationEventPublisher eventPublisher; 
 
     @Transactional
@@ -53,8 +51,6 @@ public class SchedulingService {
 
         appointment = appointmentRepository.save(Objects.requireNonNull(appointment));
 
-        
-        //FIRE THE ASYNCHRONOUS EVENT
         AppointmentBookedEvent event = new AppointmentBookedEvent(
                 this, 
                 patientEmail, 
@@ -62,7 +58,7 @@ public class SchedulingService {
                 slot.getSlotDate(), 
                 slot.getStartTime()
         );
-        eventPublisher.publishEvent(event); // Broadcasts the event to the application
+        eventPublisher.publishEvent(event); 
 
         return AppointmentResponse.builder()
                 .appointmentId(appointment.getId())

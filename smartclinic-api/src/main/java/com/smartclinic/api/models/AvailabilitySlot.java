@@ -37,7 +37,7 @@ public class AvailabilitySlot {
     @Column(name = "is_booked")
     private Boolean isBooked;
 
-    // This entirely prevents double-booking race conditions.
+    // Prevents double-booking race conditions.
     @Version
     private Integer version; 
 }

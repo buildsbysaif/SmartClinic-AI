@@ -26,19 +26,18 @@ public class SecurityConfig {
     private final JwtAuthenticationFilter jwtAuthFilter;
     private final AuthenticationProvider authenticationProvider;
 
-    //ADDED TRIAGE TO THE WHITE LIST
     private static final String[] WHITE_LIST_URL = {
             "/api/auth/**",
             "/v3/api-docs/**",
             "/swagger-ui/**",
             "/swagger-ui.html",
-            "/api/appointments/triage" // Allows our React test to bypass JWT
+            "/api/appointments/triage" 
     };
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-            .cors(Customizer.withDefaults()) //ENABLES GLOBAL CORS AT THE FILTER LEVEL
+            .cors(Customizer.withDefaults()) 
             .csrf(AbstractHttpConfigurer::disable)
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(WHITE_LIST_URL).permitAll() 
@@ -51,11 +50,11 @@ public class SecurityConfig {
         return http.build();
     }
 
-    //THE GLOBAL CORS POLICY: Explicitly trusts your React Application
+    //THE GLOBAL CORS POLICY
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
-        configuration.setAllowedOrigins(List.of("http://localhost:5173")); // Trust Vite
+        configuration.setAllowedOrigins(List.of("http://localhost:5173"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowedHeaders(List.of("*"));
         configuration.setAllowCredentials(true);

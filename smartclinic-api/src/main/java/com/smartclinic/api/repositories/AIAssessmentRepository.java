@@ -6,5 +6,5 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface AIAssessmentRepository extends JpaRepository<AIAssessment, Long> {
-    // Spring Data JPA automatically writes all our INSERT, UPDATE, and SELECT queries!
+    
 }

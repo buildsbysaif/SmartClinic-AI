@@ -16,7 +16,7 @@ public class GlobalExceptionHandler {
 
     private static final Logger log = LoggerFactory.getLogger(GlobalExceptionHandler.class);
 
-    // 1. Handle 404 Not Found (e.g., Doctor not found)
+    // Handle 404 Not Found (e.g., Doctor not found)
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ApiErrorResponse> handleResourceNotFoundException(
             ResourceNotFoundException ex, HttpServletRequest request) {
@@ -32,7 +32,7 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
     }
 
-    // 2. Handle 409 Conflict (e.g., Slot Double Booking)
+    // Handle 409 Conflict (e.g., Slot Double Booking)
     @ExceptionHandler(SlotUnavailableException.class)
     public ResponseEntity<ApiErrorResponse> handleSlotUnavailableException(
             SlotUnavailableException ex, HttpServletRequest request) {
@@ -48,12 +48,11 @@ public class GlobalExceptionHandler {
         return new ResponseEntity<>(response, HttpStatus.CONFLICT);
     }
 
-    // 3. Handle Everything Else (500 Internal Server Error)
+    // Handle Everything Else (500 Internal Server Error)
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ApiErrorResponse> handleGlobalException(
             Exception ex, HttpServletRequest request) {
         
-        // We log the severe error for the backend team, but hide the trace from the user
         log.error("CRITICAL SYSTEM ERROR AT PATH: " + request.getRequestURI(), ex);
 
         ApiErrorResponse response = ApiErrorResponse.builder()

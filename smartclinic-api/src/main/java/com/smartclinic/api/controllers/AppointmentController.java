@@ -33,14 +33,12 @@ public class AppointmentController {
     @PostMapping("/triage")
     public ResponseEntity<TriageResponse> receiveTriageData(@RequestBody Map<String, String> payload) {
         
-        // Hand the data off to the Service Layer for processing
         TriageResponse aiDecision = nlpTriageService.analyzeAndRoute(
             payload.get("patientName"),
             payload.get("symptoms"),
             payload.get("preferredDate")
         );
 
-        // Return the structured decision back to React
         return ResponseEntity.ok(aiDecision);
     }
 }

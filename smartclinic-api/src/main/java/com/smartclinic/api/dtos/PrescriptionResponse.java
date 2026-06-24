@@ -10,5 +10,5 @@ public class PrescriptionResponse {
     private Long medicalRecordId;
     private String medication;
     private String dosageInstructions;
-    private Map<String, String> intelligenceData; // The JSON safety alerts
+    private Map<String, String> intelligenceData; 
 }

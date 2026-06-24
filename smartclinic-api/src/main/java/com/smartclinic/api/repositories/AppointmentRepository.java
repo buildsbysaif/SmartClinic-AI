@@ -10,13 +10,12 @@ import java.time.LocalDate;
 @Repository
 public interface AppointmentRepository extends JpaRepository<Appointment, Long> {
     
-    // 1. Count appointments for a specific doctor on a specific date
-    // The underscore (Slot_SlotDate) tells Spring to look inside the 'slot' object for 'slotDate'
+    // Count appointments for a specific doctor on a specific date
     long countByDoctorIdAndSlot_SlotDate(Long doctorId, LocalDate date);
 
-    // 2. Count appointments for a doctor between two dates (e.g., this week)
+    // Count appointments for a doctor between two dates
     long countByDoctorIdAndSlot_SlotDateBetween(Long doctorId, LocalDate startDate, LocalDate endDate);
 
-    // 3. Count how many appointments a doctor has completed vs pending
+    // Count how many appointments a doctor has completed vs pending
     long countByDoctorIdAndStatus(Long doctorId, AppointmentStatus status);
 }

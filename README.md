@@ -46,7 +46,9 @@ SmartClinic-AI/
 │   │   ├── repositories/        # Spring Data JPA Interfaces
 │   │   ├── security/            # JWT Filters & Auth Providers
 │   │   └── services/            # NLP Business Logic
-│   └── src/test/.../api/        # JUnit & Mockito Unit Tests
+│   ├── src/test/.../api/        # JUnit & Mockito Unit Tests
+│   ├── .env.example             # Template for environment variables
+│   └── application.properties   # Main Spring config (imports .env)
 │
 └── smartclinic-frontend/        # React Vite Frontend
     ├── public/                  # Static UI Assets

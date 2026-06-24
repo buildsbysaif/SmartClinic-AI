@@ -36,7 +36,6 @@ public class NLPTriageService {
             doctor = "Dr. Sandra Lee";
         }
 
-        // Simulate heavy AI processing delay
         try {
             Thread.sleep(1500);
         } catch (InterruptedException e) {

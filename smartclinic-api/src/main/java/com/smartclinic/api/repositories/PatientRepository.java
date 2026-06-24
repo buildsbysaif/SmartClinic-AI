@@ -9,6 +9,5 @@ import java.util.Optional;
 @Repository
 public interface PatientRepository extends JpaRepository<Patient, Long> {
     
-    // Allows us to find a patient profile by passing their User ID
     Optional<Patient> findByUserId(Long userId);
 }

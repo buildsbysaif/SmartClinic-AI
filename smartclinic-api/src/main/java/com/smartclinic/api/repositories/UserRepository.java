@@ -9,8 +9,6 @@ import java.util.Optional;
 @Repository 
 public interface UserRepository extends JpaRepository<User, Long> {
     
-    // We don't have to write the SQL for this!
-    // Spring Boot parses the method name "findByEmail" and automatically writes: SELECT * FROM users WHERE email = ?
     Optional<User> findByEmail(String email);
     
 }

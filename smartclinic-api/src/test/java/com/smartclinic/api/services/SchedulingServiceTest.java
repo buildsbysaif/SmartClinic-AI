@@ -24,17 +24,15 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-@ExtendWith(MockitoExtension.class) // Tells JUnit to activate Mockito
+@ExtendWith(MockitoExtension.class) 
 class SchedulingServiceTest {
 
-    // Create fake clones of our database repositories
     @Mock private AppointmentRepository appointmentRepository;
     @Mock private AvailabilitySlotRepository slotRepository;
     @Mock private PatientRepository patientRepository;
     @Mock private UserRepository userRepository;
     @Mock private ApplicationEventPublisher eventPublisher;
 
-    // Inject the fakes directly into the real SchedulingService
     @InjectMocks
     private SchedulingService schedulingService;
 
@@ -53,7 +51,7 @@ class SchedulingServiceTest {
         Patient fakePatient = new Patient();
         
         AvailabilitySlot fakeSlot = new AvailabilitySlot();
-        fakeSlot.setIsBooked(true); //WE ARE FAKING AN ALREADY BOOKED SLOT
+        fakeSlot.setIsBooked(true); 
 
         // Program the Mocks to return our fake data when asked
         when(userRepository.findByEmail("test@patient.com")).thenReturn(Optional.of(fakeUser));
@@ -66,11 +64,8 @@ class SchedulingServiceTest {
                 () -> schedulingService.bookAppointment(request, "test@patient.com")
         );
 
-        // Verify the error message is correct
         assertEquals("Sorry, this slot has already been booked.", thrownException.getMessage());
 
-        // Verify that the system NEVER tried to save a double-booked appointment
-        //We specify the exact class Mockito should look for
         verify(appointmentRepository, never()).save(any(Appointment.class));
     }
 }

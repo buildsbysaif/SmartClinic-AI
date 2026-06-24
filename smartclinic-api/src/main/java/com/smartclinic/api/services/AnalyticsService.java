@@ -10,7 +10,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-import java.util.Objects; // IMPORT ADDED FOR NULL SAFETY
+import java.util.Objects; 
 
 @Service
 @RequiredArgsConstructor
@@ -21,16 +21,11 @@ public class AnalyticsService {
 
     public DoctorWorkloadResponse getDoctorWorkload(Long doctorId) {
         
-        //Verify doctor exists
         Doctor doctor = doctorRepository.findById(Objects.requireNonNull(doctorId))
                 .orElseThrow(() -> new ResourceNotFoundException("Doctor not found in database."));
 
-        //Define our timeframes
         LocalDate today = LocalDate.now();
         LocalDate endOfWeek = today.plusDays(7);
-
-        //Let the Database do the heavy lifting (Aggregation)
-        // We use doctor.getId() here because Hibernate guarantees the entity ID is safe.
         Long safeDoctorId = doctor.getId();
         
         long todayCount = appointmentRepository.countByDoctorIdAndSlot_SlotDate(safeDoctorId, today);
@@ -38,7 +33,6 @@ public class AnalyticsService {
         long completedCount = appointmentRepository.countByDoctorIdAndStatus(safeDoctorId, AppointmentStatus.COMPLETED);
         long pendingCount = appointmentRepository.countByDoctorIdAndStatus(safeDoctorId, AppointmentStatus.PENDING);
 
-        //Generate the Business Insight Heuristic
         String insight;
         if (weekCount > 30) {
             insight = "WARNING: Doctor is currently overloaded. Consider routing non-urgent patients to another specialist.";
@@ -48,7 +42,6 @@ public class AnalyticsService {
             insight = "OPTIMAL: Doctor is operating at a healthy capacity.";
         }
 
-        //Build and return the response
         return DoctorWorkloadResponse.builder()
                 .doctorName(doctor.getFullName())
                 .totalAppointmentsToday(todayCount)

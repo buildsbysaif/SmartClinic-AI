@@ -5,7 +5,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.scheduling.annotation.EnableAsync; 
 
 @SpringBootApplication
-@EnableAsync // TELLS SPRING TO ALLOW BACKGROUND THREADS
+@EnableAsync 
 public class SmartClinicApplication {
 
     public static void main(String[] args) {

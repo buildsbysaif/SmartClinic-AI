@@ -23,10 +23,8 @@ const BookingEngine = () => {
     setTriageResult(null);
 
     try {
-      // Send to Spring Boot
       const response = await axios.post('http://localhost:8080/api/appointments/triage', formData);
       
-      // Save the Java response data to React state
       setTriageResult(response.data);
 
       toast.success('Consultation scheduled successfully!', {
